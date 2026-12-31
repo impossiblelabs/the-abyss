@@ -1,17 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import ParticleBg from "./components/ParticleBg";
 import VerticalMarquee from "./components/VerticalMarquee";
 import HeroBadge from "./components/HeroBadge";
 import HeroCtas from "./components/HeroCtas";
 
 export default function FusionLanding() {
-  const [visible, setVisible] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 80);
-    return () => clearTimeout(t);
-  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -37,13 +31,7 @@ export default function FusionLanding() {
 
       {/* HERO */}
       <div className="hero-wrapper">
-        <div
-          className="hero-marquee"
-          style={{
-            opacity: visible ? 1 : 0,
-            transition: "opacity 1.2s ease 0.2s",
-          }}
-        >
+        <div className="hero-marquee">
           <div className="marquee-col">
             <VerticalMarquee speed={40} direction="up" seed={1} />
           </div>
@@ -52,14 +40,7 @@ export default function FusionLanding() {
           </div>
         </div>
 
-        <div
-          className="hero-content"
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0)" : "translateY(24px)",
-            transition: "all 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
-        >
+        <div className="hero-content">
           <HeroBadge />
 
           <div style={{ position: "relative" }}>

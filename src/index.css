@@ -36,6 +36,19 @@ a {
   }
 }
 
+/* Hero entrance. CSS-only so it runs at first paint instead of waiting for JS.
+   The text only slides: starting it at opacity 0 would delay LCP. */
+@keyframes heroSlideIn {
+  from {
+    transform: translateY(24px);
+  }
+}
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
 .fusion-root {
   font-family: "DM Sans", sans-serif;
   background: #050200;
@@ -206,6 +219,7 @@ a {
   gap: 12px;
   padding: 0 16px;
   z-index: 1;
+  animation: heroFadeIn 1.2s ease 0.2s backwards;
   mask-image: linear-gradient(to bottom, transparent 0%, black 3%, black 97%, transparent 100%);
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -228,6 +242,7 @@ a {
   flex-direction: column;
   justify-content: center;
   padding: 32px 24px 48px;
+  animation: heroSlideIn 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hero-content::before {
   content: "";
